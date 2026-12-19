@@ -6,7 +6,7 @@ import { getStorage } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-s
 import { getDatabase } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
 
 // La configuración web corresponde al proyecto MOTI existente.
-// Completa databaseURL con la URL exacta de Realtime Database desde Firebase Console.
+// Realtime Database de MOTI: URL confirmada por el usuario desde Firebase Console.
 export const firebaseConfig = {
   apiKey: "AIzaSyBV_kc6922rgTsCX1AapGAAnjZU--QhPFI",
   authDomain: "moti-c1c5e.firebaseapp.com",
@@ -14,7 +14,7 @@ export const firebaseConfig = {
   storageBucket: "moti-c1c5e.firebasestorage.app",
   messagingSenderId: "348090491214",
   appId: "1:348090491214:web:794845834e6078a1847e1f",
-  databaseURL: "REEMPLAZAR_CON_URL_REALTIME_DATABASE"
+  databaseURL: "https://moti-c1c5e-default-rtdb.firebaseio.com"
 };
 
 export const app = initializeApp(firebaseConfig);
