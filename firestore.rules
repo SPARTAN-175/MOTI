@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signed(){return request.auth!=null;}
+  function userDoc(){return get(/databases/$(database)/documents/usuarios/$(request.auth.uid));}
+  function existsUser(){return signed()&&exists(/databases/$(database)/documents/usuarios/$(request.auth.uid));}
+  function admin(){return existsUser()&&userDoc().data.tipo=='admin';}
+  function driver(){return existsUser()&&userDoc().data.tipo=='conductor';}
+  function passenger(){return existsUser()&&userDoc().data.tipo=='pasajero';}
+  function activeDriver(){return driver()&&userDoc().data.estadoCuenta=='activo'&&userDoc().data.suscripcion.estado=='activa'&&userDoc().data.suscripcion.venceEn>request.time;}
+  match /usuarios/{uid} {
+   allow read: if signed()&&(request.auth.uid==uid||admin()||resource.data.tipo=='conductor');
+   allow create: if signed()&&request.auth.uid==uid&&request.resource.data.tipo in ['pasajero','conductor'];
+   allow update: if admin() || (signed()&&request.auth.uid==uid&&request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nombre','telefono','fotoPerfil','latitud','longitud','ultimaUbicacion','estadoServicio','viajeActivo','viajesHoy','viajesTotales','actualizadoEn','direccion','municipio','localidad','vehiculo','documentos','perfilActualizadoEn','ultimaConexion','tokenFCM']));
+   allow delete: if admin();
+  }
+  match /solicitudes/{id} {
+   allow read: if signed()&&(admin()||resource.data.pasajeroId==request.auth.uid||resource.data.conductorId==request.auth.uid);
+   allow create: if passenger()&&request.resource.data.pasajeroId==request.auth.uid&&request.resource.data.estado=='pendiente';
+   allow update: if admin() || (signed()&&resource.data.pasajeroId==request.auth.uid&&request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado','canceladoPor','canceladoEn','actualizadoEn','fechaCancelacion'])&&request.resource.data.estado=='cancelado') || (activeDriver()&&resource.data.conductorId==request.auth.uid&&request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado','conductorId','nombreConductor','placa','indiceConductor','fechaAceptacion','conductoresEvaluados','aceptadoEn','rechazadoPor','rechazadoEn','llegadaEn','abordoEn','iniciadoEn','finalizadoEn','fechaFinalizacion','actualizadoEn','latitudConductor','longitudConductor'])&&request.resource.data.estado in ['aceptada','rechazada','en_camino','esperando_pasajero','en_viaje','finalizada','aceptado','rechazado','llegada','pasajero_a_bordo','completado']);
+   allow delete: if admin();
+  }
+  match /destinos/{id} {allow read: if true;allow write: if admin();}
+  match /destinosEspeciales/{id} {allow read: if true;allow write: if admin();}
+  match /rutasEspeciales/{id} {allow read: if true;allow write: if admin();}
+  match /configuracion/{id} {allow read: if id=='pagos'&&signed();allow write: if admin();}
+  match /pagosSuscripcion/{id} {
+   allow read: if admin()||(signed()&&resource.data.conductorId==request.auth.uid);
+   allow create: if driver()&&request.resource.data.conductorId==request.auth.uid&&request.resource.data.estado=='pendiente'&&request.resource.data.monto is number&&request.resource.data.dias is int&&request.resource.data.planId in ['basico','rendidora','grande'];
+   allow update: if admin() || (signed()&&resource.data.conductorId==request.auth.uid&&resource.data.estado=='pendiente'&&request.resource.data.diff(resource.data).affectedKeys().hasOnly(['comprobantePath']));
+   allow delete: if admin();
+  }
+  match /{document=**} {allow read,write: if false;}
+ }
+}

@@ -1,0 +1,13 @@
+rules_version = '2';
+service firebase.storage {
+ match /b/{bucket}/o {
+  function signed(){return request.auth!=null;}
+  function userDoc(){return firestore.get(/databases/(default)/documents/usuarios/$(request.auth.uid));}
+  function admin(){return signed()&&userDoc().data.tipo=='admin';}
+  match /usuarios/{uid}/perfil/{file} {allow read: if signed()&&(request.auth.uid==uid||admin());allow write: if signed()&&(request.auth.uid==uid||admin())&&request.resource.size<3*1024*1024&&request.resource.contentType.matches('image/(jpeg|png|webp)');}
+  match /conductores/{uid}/documentos/{file} {allow read: if signed()&&(request.auth.uid==uid||admin());allow write: if signed()&&(request.auth.uid==uid||admin())&&request.resource.size<8*1024*1024&&(request.resource.contentType.matches('image/(jpeg|png|webp)')||request.resource.contentType=='application/pdf');}
+  match /comprobantes-suscripcion/{uid}/{paymentId}/{file} {allow read: if signed()&&(request.auth.uid==uid||admin());allow create: if signed()&&request.auth.uid==uid&&request.resource.size<8*1024*1024&&(request.resource.contentType.matches('image/(jpeg|png)')||request.resource.contentType=='application/pdf');allow update,delete: if admin();}
+  match /mototaxis/{uid}/{file} {allow read: if signed()&&(request.auth.uid==uid||admin());allow write: if signed()&&(request.auth.uid==uid||admin())&&request.resource.size<5*1024*1024&&request.resource.contentType.matches('image/(jpeg|png|webp)');}
+  match /{allPaths=**} {allow read,write: if false;}
+ }
+}
