@@ -237,13 +237,7 @@ const id=
 
 e.target.dataset.id;
 
-const confirmar=
-
-confirm(
-
-"¿Eliminar esta ruta?"
-
-);
+const confirmar=await window.MOTIUI.confirm("¿Eliminar esta ruta?",{title:"Eliminar ruta",confirmText:"Eliminar",danger:true});
 
 if(!confirmar)return;
 

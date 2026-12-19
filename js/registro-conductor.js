@@ -1,7 +1,8 @@
 import { auth, db } from "./firebase-config.js";
 
 import {
-    createUserWithEmailAndPassword
+    createUserWithEmailAndPassword,
+    signOut
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
 import {
@@ -134,12 +135,8 @@ new Date().toISOString()
             }
         );
 
-        alert(
-            "Solicitud enviada correctamente."
-        );
-
-        window.location.href =
-        "conductor-pendiente.html";
+        await signOut(auth);
+        window.location.replace("login.html?registro=conductor");
 
     }
     catch(error){

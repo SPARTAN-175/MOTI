@@ -81,6 +81,12 @@ async function iniciarSesion(){
             return;
         }
 
+        const registro = new URLSearchParams(window.location.search).get("registro");
+        if (registro) {
+            window.MOTIUI?.success(registro === "conductor" ? "Registro recibido. Inicia sesión y completa tu suscripción; administración revisará tu cuenta." : "Cuenta creada correctamente. Ya puedes iniciar sesión.");
+            window.history.replaceState({}, "", window.location.pathname);
+        }
+
         if(usuario.tipo === "pasajero"){
 
             console.log(
@@ -93,29 +99,17 @@ async function iniciarSesion(){
         }
 
        if(usuario.tipo === "conductor"){
-
-    await updateDoc(
-
-        doc(
-            db,
-            "usuarios",
-            uid
-        ),
-
-        {
-
-            estadoServicio:"disponible"
-
+            const vencimiento = usuario.suscripcion?.venceEn?.toDate?.();
+            const suscripcionActiva = usuario.suscripcion?.estado === "activa" && vencimiento && vencimiento > new Date();
+            const cuentaActiva = usuario.estadoCuenta === "activo" && usuario.verificado === true;
+            if (!cuentaActiva || !suscripcionActiva) {
+                window.location.replace("suscripcion.html");
+                return;
+            }
+            await updateDoc(doc(db, "usuarios", uid), { estadoServicio: "disponible" });
+            window.location.replace("dashboard-conductor.html");
+            return;
         }
-
-    );
-
-    window.location.href =
-    "dashboard-conductor.html";
-
-    return;
-
-}
 
     }
     catch(error){

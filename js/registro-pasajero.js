@@ -1,7 +1,8 @@
 import { auth, db } from "./firebase-config.js";
 
 import {
-    createUserWithEmailAndPassword
+    createUserWithEmailAndPassword,
+    signOut
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
 import {
@@ -113,12 +114,8 @@ async function registrarUsuario() {
             }
         );
 
-        alert(
-            "Cuenta creada correctamente."
-        );
-
-        window.location.href =
-        "dashboard-pasajero.html";
+        await signOut(auth);
+        window.location.replace("login.html?registro=pasajero");
 
     }
     catch(error){
