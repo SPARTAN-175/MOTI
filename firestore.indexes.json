@@ -1,1 +1,57 @@
-{"indexes":[{"collectionGroup":"pagosSuscripcion","queryScope":"COLLECTION","fields":[{"fieldPath":"conductorId","order":"ASCENDING"},{"fieldPath":"creadoEn","order":"DESCENDING"}]},{"collectionGroup":"solicitudes","queryScope":"COLLECTION","fields":[{"fieldPath":"estado","order":"ASCENDING"},{"fieldPath":"creadoEn","order":"DESCENDING"}]}],"fieldOverrides":[]}
+{
+  "indexes": [
+    {
+      "collectionGroup": "pagosSuscripcion",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "creadoEn",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "solicitudes",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "estado",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "creadoEn",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "paidSubscriptions",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "conductor",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "creadoEn",
+          "order": "DESCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "pagosSuscripcion",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "conductorId",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "creadoEn",
+          "order": "DESCENDING"
+        }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}
