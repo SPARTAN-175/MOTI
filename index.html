@@ -1,84 +1,17 @@
 <!DOCTYPE html>
-<html lang="es">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>MOTI</title>
-
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#16a34a">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet">
-
-    <!-- Material Symbols -->
-    <link rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
-
-    <!-- Estilos -->
-    <link rel="stylesheet"
-          href="css/variables.css">
-
-    <link rel="stylesheet"
-          href="css/main.css">
-
-  
-
-    <link rel="stylesheet" href="css/moti-refresh.css">
-</head>
-
-<body>
-
-    <div class="container">
-
-        <!-- Icono -->
-        <span class="material-symbols-outlined logo-icon">
-            two_wheeler
-        </span>
-
-        <!-- Nombre -->
-        <h1 class="logo-text">
-            MOTI
-        </h1>
-
-        <!-- Eslogan -->
-        <p class="slogan">
-            Transporte local fácil y rápido
-        </p>
-
-        <!-- Botón -->
-        <a href="pages/login.html" class="btn-primary">
-    Ingresar
-        </a>
-
-        <!-- Versión -->
-        <p class="version">
-            Versión Beta
-        </p>
-
-    </div>
-
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/service-worker.js")
-      .then((registration) => {
-        console.log("✅ Service Worker registrado:", registration.scope);
-      })
-      .catch((error) => {
-        console.error("❌ Error registrando Service Worker:", error);
-      });
-  });
-}
-</script>
-    
-    <script src="js/ui.js"></script>
-</body>
-
-</html>
+<html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#22c55e"><meta name="description" content="MOTI — Transporte local en mototaxi."><title>MOTI | Transporte local</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="assets/branding/favicon.png"><link rel="apple-touch-icon" href="assets/branding/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;min-height:100%;font-family:Poppins,sans-serif}body{background:radial-gradient(circle at 50% 0,rgba(34,197,94,.12),transparent 38%),#fff;color:#0f172a}.moti-home{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:28px 20px}.moti-home-card{width:100%;max-width:430px;text-align:center;display:flex;flex-direction:column;align-items:center}.moti-mark{width:150px;height:150px;margin-bottom:22px;border-radius:42px;display:grid;place-items:center;background:linear-gradient(145deg,#f0fdf4,#dcfce7);color:#16a34a;box-shadow:inset 0 0 0 1px #dcfce7}.moti-mark svg{width:91px;height:91px}.brand-name{margin:0;font-size:clamp(2.5rem,11vw,3.3rem);font-weight:800;letter-spacing:-2px;line-height:1;color:#0f172a}.brand-name span{color:#22c55e}.slogan{margin:13px 0 8px;font-size:1rem;font-weight:600;color:#475569}.description{max-width:325px;margin:0 auto 25px;font-size:.86rem;line-height:1.65;color:#64748b}.service-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:30px}.service-tag{padding:7px 12px;border-radius:999px;background:#f0fdf4;color:#15803d;font-size:.72rem;font-weight:600;border:1px solid #dcfce7}.btn-primary{width:100%;max-width:330px;min-height:55px;display:flex;align-items:center;justify-content:center;border:0;border-radius:16px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;text-decoration:none;font-family:inherit;font-size:.98rem;font-weight:700;box-shadow:0 10px 25px rgba(34,197,94,.25);transition:transform .2s,box-shadow .2s}.btn-primary:hover{box-shadow:0 14px 30px rgba(34,197,94,.32)}.btn-primary:active{transform:scale(.98)}.version{margin:24px 0 0;font-size:.68rem;color:#94a3b8;font-weight:500}.footer-text{margin-top:6px;font-size:.68rem;color:#cbd5e1}@media(max-height:700px){.moti-home{padding:18px}.moti-mark{width:120px;height:120px;margin-bottom:16px}.moti-mark svg{width:75px;height:75px}.description{margin-bottom:18px}.service-tags{margin-bottom:20px}}
+</style></head><body>
+<main class="moti-home"><section class="moti-home-card">
+<div class="moti-mark" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 58h8l8-21h31l13 21h4a8 8 0 0 1 8 8v4H8v-4a8 8 0 0 1 8-8Z" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="72" r="9" fill="#fff" stroke="currentColor" stroke-width="5"/><circle cx="76" cy="72" r="9" fill="#fff" stroke="currentColor" stroke-width="5"/><path d="M36 37l5-13h19l6 13M44 24h-8m27 13 10 21M34 58h30" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<h1 class="brand-name">MO<span>TI</span></h1><p class="slogan">Tu transporte local, fácil y rápido</p><p class="description">Solicita tu mototaxi, encuentra un conductor disponible y llega a tu destino con facilidad.</p>
+<div class="service-tags"><span class="service-tag">Viajes locales</span><span class="service-tag">Rutas especiales</span><span class="service-tag">Seguimiento</span></div>
+<a href="pages/login.html" class="btn-primary">Iniciar sesión</a>
+<p class="version">MOTI · Versión Beta</p><p class="footer-text">Movilidad local a tu alcance.</p>
+</section></main>
+<script>if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.error('SW MOTI:',e)));}</script>
+</body></html>

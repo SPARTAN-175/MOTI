@@ -4,7 +4,7 @@ service cloud.firestore {
   function signed(){return request.auth!=null;}
   function userDoc(){return get(/databases/$(database)/documents/usuarios/$(request.auth.uid));}
   function existsUser(){return signed()&&exists(/databases/$(database)/documents/usuarios/$(request.auth.uid));}
-  function admin(){return existsUser()&&userDoc().data.tipo=='admin';}
+  function admin(){return existsUser()&&(userDoc().data.get('tipo','') in ['admin','administrador'] || userDoc().data.get('rol','') in ['admin','administrador'] || userDoc().data.get('role','') in ['admin','administrador'] || userDoc().data.get('esAdmin',false)==true);}
   function driver(){return existsUser()&&userDoc().data.tipo=='conductor';}
   function passenger(){return existsUser()&&userDoc().data.tipo=='pasajero';}
   function activeDriver(){return driver()&&userDoc().data.estadoCuenta=='activo'&&userDoc().data.suscripcion.estado=='activa'&&userDoc().data.suscripcion.venceEn>request.time;}
